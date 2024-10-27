@@ -1,0 +1,1 @@
+from model.toxicbert import BertToxic

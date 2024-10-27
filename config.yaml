@@ -1,0 +1,34 @@
+dataset:
+  labels:
+    - "toxic"
+    - "severe_toxic"
+    - "obscene"
+    - "threat"
+    - "insult"
+    - "identity_hate"
+  pretrained_tokenizer: "textattack/bert-base-uncased-yelp-polarity"
+  max_length: 512
+  train_data:
+    path: "D:/Threat-Detection-master/train-2.csv"
+    max_rows: 300
+  test_data:
+    path: ""
+    max_rows: 5000
+
+model:
+  pretrained_path: "textattack/bert-base-uncased-yelp-polarity"
+  num_labels: 6
+
+training:
+  epochs: 1
+  batch_size: 30
+  optimizer:
+    type: AdamW
+    params:
+      lr: 0.0001
+  lr_scheduler:
+    type: CosineAnnealingLR
+    params:
+      T_max: 200
+  checkpoint_path: "./toxic_bert_info"
+  device: "cuda"

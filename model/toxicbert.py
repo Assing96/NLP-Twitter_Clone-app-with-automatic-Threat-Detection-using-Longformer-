@@ -1,6 +1,7 @@
 import torch
 import torch.nn as nn 
 from transformers import BertForSequenceClassification, BertConfig
+from transformers.modeling_outputs import SequenceClassifierOutput
 import os 
 
 class BertToxic(nn.Module):
@@ -38,7 +39,7 @@ class BertToxic(nn.Module):
                 input_ids: torch.Tensor,
                 attention_mask: torch.Tensor,
                 labels: torch.Tensor = None,
-                **kwargs):
+                **kwargs) -> SequenceClassifierOutput:
     
         return self.model(input_ids=input_ids,
                              attention_mask=attention_mask,

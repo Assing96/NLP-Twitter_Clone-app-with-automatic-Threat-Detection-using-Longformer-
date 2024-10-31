@@ -1,6 +1,6 @@
 from typing import Any, List, Union
 from transformers import pipeline, AutoTokenizer
-from model import BertToxic
+from model import LongformerToxic
 import yaml
 import torch.nn as nn 
 from utils.dataset import LabelSet
@@ -16,9 +16,9 @@ class Prediction:
         labelset = LabelSet(labels=labels)
         device = self.config['training']['device']
         
-        self.model = BertToxic(
+        self.model = LongformerToxic(
             num_labels=self.config['model']['num_labels'],
-            bert_name=self.config['model']['pretrained_path'],
+            pretrained_name=self.config['model']['pretrained_path'],
             id2label=labelset.id2label,
             label2id=labelset.label2id,
             freeze_model=False

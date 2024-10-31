@@ -1,5 +1,5 @@
 from utils.dataset import ToxicDataset, TrainingBatch
-from model import BertToxic
+from model import LongformerToxic
 from utils import Trainer 
 from torch.optim import AdamW
 from torch.optim.lr_scheduler import StepLR
@@ -13,9 +13,9 @@ data = ToxicDataset(
     path, tokenizer, labels
 )
 batch = TrainingBatch([data[i] for i in range(2)])
-model = BertToxic(
+model = LongformerToxic(
     num_labels=len(labels),
-    bert_name="textattack/bert-base-uncased-yelp-polarity",
+    pretrained_name="textattack/bert-base-uncased-yelp-polarity",
     id2label=data.labelset.id2label,
     label2id=data.labelset.label2id
 )

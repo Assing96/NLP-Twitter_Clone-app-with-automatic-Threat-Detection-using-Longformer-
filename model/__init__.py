@@ -1,1 +1,1 @@
-from model.toxicbert import BertToxic
+from model.longformer import LongformerToxic

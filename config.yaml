@@ -6,8 +6,8 @@ dataset:
     - "threat"
     - "insult"
     - "identity_hate"
-  pretrained_tokenizer: "textattack/bert-base-uncased-yelp-polarity"
-  max_length: 512
+  pretrained_tokenizer: "allenai/longformer-base-4096"
+  max_length: 1024
   train_data:
     path: "D:/Threat-Detection-master/train-2.csv"
     max_rows: 300
@@ -16,7 +16,7 @@ dataset:
     max_rows: 5000
 
 model:
-  pretrained_path: "textattack/bert-base-uncased-yelp-polarity"
+  pretrained_path: "allenai/longformer-base-4096"
   num_labels: 6
 
 training:
@@ -30,5 +30,5 @@ training:
     type: CosineAnnealingLR
     params:
       T_max: 200
-  checkpoint_path: "./toxic_bert_info"
+  checkpoint_path: "./toxic_longformer_info"
   device: "cuda"

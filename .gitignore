@@ -1,1 +1,3 @@
-./.venv
+.venv/
+toxic_longformer_info/
+training.log 

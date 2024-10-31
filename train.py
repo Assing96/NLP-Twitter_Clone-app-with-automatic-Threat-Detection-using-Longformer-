@@ -10,7 +10,7 @@ import torch.nn as nn
 from utils.dataset import ToxicDataset, TrainingBatch
 from utils import Trainer
 
-from model import BertToxic
+from model import LongformerToxic
 
 def load_config(config_path: str):
     with open(config_path, 'r') as file:
@@ -43,9 +43,9 @@ def initialize_dataset(config: Dict[str, str]) -> Tuple[Dataset, Optional[Datase
     return train_set, test_set
 
 def initialize_model(config: Dict[str, str], train_set: Dataset) -> nn.Module:
-    model = BertToxic(
+    model = LongformerToxic(
         num_labels=config['model']['num_labels'],
-        bert_name=config['model']['pretrained_path'],
+        pretrained_name=config['model']['pretrained_path'],
         id2label=train_set.labelset.id2label,
         label2id=train_set.labelset.label2id,
         freeze_model=False

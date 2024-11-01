@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Twitter Clone</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css"
+      rel="stylesheet"
+    />
+    <link
+    "https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    integrity="sha384-9ndCyUa9tr5Tr7nC0l6a3r5JzF6TtThf5T1lu1mKh3+saeN1p7Jm3BzI1gBfD8Oz"
+    crossorigin="anonymous" />
+  </head>
+  <body class="bg-gray-100">
+    <nav class="navbar navbar-light bg-light shadow-sm py-3 ml-16">
+      <div class="flex justify-start ml-16">
+        <a href="/" class="navbar-brand text-blue-500 font-bold text-2xl"
+          >Twitter Clone</a
+        >
+      </div>
+    </nav>
+    <div class="container mt-5 mx-auto">{% block content %}{% endblock %}</div>
+  </body>
+</html>

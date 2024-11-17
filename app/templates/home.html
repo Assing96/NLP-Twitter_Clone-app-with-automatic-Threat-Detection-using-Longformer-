@@ -1,11 +1,62 @@
 {% extends "base.html" %} {% block content %}
+<aside
+  class="fixed top-15 left-0 h-screen w-80 bg-blue-50 border-r border-gray-200 flex flex-col items-center py-6 rounded-l-lg"
+>
+  <!-- Twitter Logo -->
+  <div class="mb-10">
+    <img
+      src="http://localhost:8000/static/twitter-icon.png"
+      alt="Twitter Clone Logo"
+      class="w-16 h-16 bg-white p-2 rounded-full shadow-md"
+    />
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="w-full space-y-4 px-4">
+    <!-- My Account Info Button -->
+    <button
+      id="home-tab"
+      class="w-full flex items-center text-gray-800 hover:bg-blue-100 hover:text-blue-500 text-blue-500 bg-blue-100 rounded-lg px-4 py-3 transition duration-300"
+      onclick="goHome()"
+    >
+      <i class="bi bi-person-circle text-xl mr-4"></i>
+      <span class="font-medium text-base">Home</span>
+    </button>
+
+    <button
+      id="account-tab"
+      class="w-full flex items-center text-gray-800 hover:bg-blue-100 hover:text-blue-500 rounded-lg px-4 py-3 transition duration-300"
+      onclick="goAccount()"
+    >
+      <i class="bi bi-person-circle text-xl mr-4"></i>
+      <span class="font-medium text-base">My Account</span>
+    </button>
+
+    <!-- Logout Button -->
+    <button
+      class="w-full flex items-center text-gray-800 hover:bg-red-100 hover:text-red-500 rounded-lg px-4 py-3 transition duration-300"
+      onclick="logout()"
+    >
+      <i class="bi bi-box-arrow-right text-xl mr-4"></i>
+      <span class="font-medium text-base">Logout</span>
+    </button>
+  </nav>
+
+  <!-- Footer Section -->
+  <div class="w-full text-center text-gray-500 text-sm pb-4">
+    <p>&copy; 2024 Twitter Clone</p>
+  </div>
+</aside>
+
 <div class="container mx-auto mt-8 flex justify-center">
   <!-- Added margin-top for vertical alignment -->
   <!-- Main Container with 1/3 width restriction -->
   <div class="w-full max-w-lg">
     <!-- Welcome Section -->
     <div class="bg-white p-4 rounded-lg shadow mb-4">
-      <h3 class="text-gray-700 font-semibold mb-3 text-center">Welcome!</h3>
+      <h3 class="text-gray-700 font-semibold mb-3 text-center">
+        Welcome {{ user.full_name }}!
+      </h3>
       <p class="text-gray-600 text-center">
         Share your thoughts with the world.
       </p>
@@ -16,11 +67,11 @@
       <form id="postForm">
         <div class="flex items-center mb-4">
           <img
-            src="static/avatars-000185223999-xcrm1e-t1080x1080.jpg"
+            src="{{ user.pic }}"
             alt="User Profile Image"
             class="rounded-full w-10 h-10 mr-3"
           />
-          <p class="text-gray-700 font-semibold">{{ default_user }}</p>
+          <p class="text-gray-700 font-semibold">{{ user.full_name }}</p>
         </div>
         <textarea
           name="content"
@@ -32,7 +83,7 @@
         ></textarea>
         <button
           type="submit"
-          class="btn btn-primary w-full font-semibold rounded-full py-2 shadow-md bg-blue-500 hover:bg-blue-600 transition-all"
+          class="btn btn-primary w-full font-semibold rounded-full py-2 shadow-md bg-blue-500 hover:bg-blue-600 transition-all text-white"
         >
           Tweet
         </button>
@@ -40,25 +91,92 @@
       </form>
     </div>
 
+    <!-- Tabs for Filtering Tweets -->
+    <div class="bg-white p-4 rounded-lg shadow mb-4">
+      <div class="flex border-b border-gray-300">
+        <button
+          id="my-tweets-tab"
+          class="flex-1 py-2 px-4 text-center font-semibold text-blue-500 hover:text-blue-500 border-b-2 border-blue-500"
+          onclick="showTab('my-tweets')"
+        >
+          My Tweets
+        </button>
+        <button
+          id="all-tweets-tab"
+          class="flex-1 py-2 px-4 text-center font-semibold text-gray-500 hover:text-blue-500 border-blue-500"
+          onclick="showTab('all-tweets')"
+        >
+          All Tweets
+        </button>
+      </div>
+    </div>
+
     <!-- Feed Section -->
-    <div id="postsList">
+    <div id="my-tweets" class="tweets-list">
+      {% for tweet in tweets %} {% if tweet[1].username == user.username %}
+      <div class="bg-white p-4 rounded-lg shadow mb-4">
+        <!-- User Info and Date -->
+        <div class="flex items-center mb-2">
+          <img
+            src="{{ user.pic }}"
+            alt="User Profile Image"
+            class="rounded-full w-10 h-10 mr-3"
+          />
+          <div>
+            <p class="font-semibold text-gray-900">{{ tweet[1].full_name }}</p>
+            <small class="text-gray-500">{{ tweet[0].format_date() }}</small>
+          </div>
+        </div>
+
+        <!-- Post Content -->
+        <p class="text-gray-800 mb-3">{{ tweet[0].text }}</p>
+
+        <!-- Action Buttons (Like, Retweet, Comment) -->
+        <div class="flex justify-around text-gray-500 text-sm">
+          <div
+            class="flex items-center space-x-1 cursor-pointer hover:text-blue-500"
+          >
+            <i class="bi bi-chat"></i>
+            <!-- Comment Icon -->
+            <span>Comment</span>
+          </div>
+          <div
+            class="flex items-center space-x-1 cursor-pointer hover:text-green-500"
+          >
+            <i class="bi bi-arrow-repeat"></i>
+            <!-- Retweet Icon -->
+            <span>Retweet</span>
+          </div>
+          <div
+            class="flex items-center space-x-1 cursor-pointer hover:text-red-500"
+          >
+            <i class="bi bi-heart"></i>
+            <!-- Like Icon -->
+            <span>Like</span>
+          </div>
+        </div>
+      </div>
+      {% endif %} {% endfor %}
+    </div>
+
+    <div id="all-tweets" class="tweets-list hidden">
       {% for tweet in tweets %}
       <div class="bg-white p-4 rounded-lg shadow mb-4">
         <!-- User Info and Date -->
         <div class="flex items-center mb-2">
           <img
-            src="static/avatars-000185223999-xcrm1e-t1080x1080.jpg"
+            src="{{ tweet[1].pic }}"
             alt="User Profile Image"
             class="rounded-full w-10 h-10 mr-3"
           />
           <div>
-            <p class="font-semibold text-gray-900">{{ tweet.name }}</p>
-            <small class="text-gray-500">{{ tweet.format_date() }}</small>
+            <p class="font-semibold text-gray-900">{{ tweet[1].full_name }}</p>
+            <small class="text-gray-500">{{ tweet[0].format_date() }}</small>
           </div>
         </div>
 
         <!-- Post Content -->
-        <p class="text-gray-800 mb-3">{{ tweet.text }}</p>
+        <p class="text-gray-800 mb-3">{{ tweet[0].text }}</p>
 
         <!-- Action Buttons (Like, Retweet, Comment) -->
         <div class="flex justify-around text-gray-500 text-sm">
@@ -91,10 +209,47 @@
 </div>
 
 <script>
+  function showTab(tabId) {
+    const myTweets = document.getElementById("my-tweets");
+    const allTweets = document.getElementById("all-tweets");
+    const myTab = document.getElementById("my-tweets-tab");
+    const allTab = document.getElementById("all-tweets-tab");
+
+    if (tabId === "my-tweets") {
+      myTweets.classList.remove("hidden");
+      allTweets.classList.add("hidden");
+      myTab.classList.add("border-b-2", "text-blue-500");
+      allTab.classList.remove("border-b-2", "text-blue-500");
+    } else if (tabId === "all-tweets") {
+      allTweets.classList.remove("hidden");
+      myTweets.classList.add("hidden");
+      allTab.classList.add("border-b-2", "text-blue-500");
+      myTab.classList.remove("border-b-2", "text-blue-500");
+    }
+  }
+
+  const user = "{{ user.username }}";
+  function goHome() {
+    console.log(`/${user}/home`);
+    window.location.href = `/${user}/home`;
+  }
+
+  function goAccount() {
+    window.location.href = `/${user}/account`;
+  }
+
+  function logout() {
+    window.location.href = `/login`;
+  }
+
+  // Default to showing "My Tweets" tab
+  showTab("my-tweets");
+
   document.getElementById("postForm").onsubmit = async function (e) {
     e.preventDefault();
     const content = e.target.content.value;
-    console.log(JSON.stringify({ text: content }));
+    const username = "{{ user.username }}";
+    console.log(JSON.stringify({ text: content, user: username }));
 
     const response = await fetch("/predict/check_toxicity", {
       method: "POST",
@@ -109,10 +264,10 @@
         .getElementById("errorMessage")
         .classList.add("animate-shake", "text-red-600");
     } else {
-      await fetch("/tweets/submit_tweet", {
+      await fetch(`/tweets/${username}/submit_tweet`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ text: content }),
+        body: JSON.stringify({ text: content, user: username }),
       });
       location.reload();
     }

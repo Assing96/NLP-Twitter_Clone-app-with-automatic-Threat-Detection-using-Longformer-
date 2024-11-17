@@ -1,10 +1,11 @@
 import sqlite3
 from sqlmodel import SQLModel, Field
 from datetime import datetime
+from app.routers.users.models import User
 
 class Tweet(SQLModel, table=True):
     id: int = Field(alias='id', primary_key=True)
-    name: str = Field(default='Hououin Kyouma')
+    user: str = Field(foreign_key='user.username')
     date: datetime
     text: str
     

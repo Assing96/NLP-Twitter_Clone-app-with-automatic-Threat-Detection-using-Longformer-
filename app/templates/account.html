@@ -1,0 +1,101 @@
+{% extends "base.html" %} {% block content %}
+<aside
+  class="fixed top-15 left-0 h-screen w-80 bg-blue-50 border-r border-gray-200 flex flex-col items-center py-6 rounded-l-lg"
+>
+  <!-- Twitter Logo -->
+  <div class="mb-10">
+    <img
+      src="http://localhost:8000/static/twitter-icon.png"
+      alt="Twitter Clone Logo"
+      class="w-16 h-16 bg-white p-2 rounded-full shadow-md"
+    />
+  </div>
+
+  <!-- Navigation Links -->
+  <nav class="w-full space-y-4 px-4">
+    <!-- My Account Info Button -->
+    <button
+      id="home-tab"
+      class="w-full flex items-center text-gray-800 hover:bg-blue-100 hover:text-blue-500 rounded-lg px-4 py-3 transition duration-300"
+      onclick="goHome()"
+    >
+      <i class="bi bi-person-circle text-xl mr-4"></i>
+      <span class="font-medium text-base">Home</span>
+    </button>
+
+    <button
+      id="account-tab"
+      class="w-full flex items-center text-gray-800 hover:bg-blue-100 hover:text-blue-500 text-blue-500 bg-blue-100 rounded-lg px-4 py-3 transition duration-300"
+      onclick="goAccount()"
+    >
+      <i class="bi bi-person-circle text-xl mr-4"></i>
+      <span class="font-medium text-base">My Account</span>
+    </button>
+
+    <!-- Logout Button -->
+    <button
+      class="w-full flex items-center text-gray-800 hover:bg-red-100 hover:text-red-500 rounded-lg px-4 py-3 transition duration-300"
+      onclick="logout()"
+    >
+      <i class="bi bi-box-arrow-right text-xl mr-4"></i>
+      <span class="font-medium text-base">Logout</span>
+    </button>
+  </nav>
+
+  <!-- Footer Section -->
+  <div class="w-full text-center text-gray-500 text-sm pb-4">
+    <p>&copy; 2024 Twitter Clone</p>
+  </div>
+</aside>
+
+<div class="ml-80 px-6 py-8">
+  <!-- User Info Table -->
+  <div class="overflow-x-auto bg-white shadow-md rounded-lg">
+    <table class="min-w-full table-auto">
+      <thead class="bg-blue-100 text-gray-600">
+        <tr>
+          <th class="px-6 py-3 text-left text-sm font-medium">Attribute</th>
+          <th class="px-6 py-3 text-left text-sm font-medium">Value</th>
+        </tr>
+      </thead>
+      <tbody class="text-gray-700">
+        <tr class="border-t border-gray-200">
+          <td class="px-6 py-4 text-sm">Username</td>
+          <td class="px-6 py-4 text-sm">{{ user.username }}</td>
+        </tr>
+        <tr class="border-t border-gray-200">
+          <td class="px-6 py-4 text-sm">Full Name</td>
+          <td class="px-6 py-4 text-sm">{{ user.full_name }}</td>
+        </tr>
+        <tr class="border-t border-gray-200">
+          <td class="px-6 py-4 text-sm">Email</td>
+          <td class="px-6 py-4 text-sm">{{ user.email }}</td>
+        </tr>
+        <tr class="border-t border-gray-200">
+          <td class="px-6 py-4 text-sm">Warnings</td>
+          <td class="px-6 py-4 text-sm">{{ user.warnings }}</td>
+        </tr>
+        <tr class="border-t border-gray-200">
+          <td class="px-6 py-4 text-sm">Banned</td>
+          <td class="px-6 py-4 text-sm">{{ user.banned }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+<script>
+  const user = "{{ user.username }}";
+  function goHome() {
+    console.log(`/${user}/home`);
+    window.location.href = `/${user}/home`;
+  }
+
+  function goAccount() {
+    window.location.href = `/${user}/account`;
+  }
+
+  function logout() {
+    window.location.href = `/login`;
+  }
+</script>
+{% endblock %}

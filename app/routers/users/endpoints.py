@@ -43,7 +43,7 @@ async def login(form_data: Annotated[OAuth2PasswordRequestForm, Depends()]):
             banned=verified_user.banned,
         )
         
-    return {"access_token": public_user, "token_type": "bearer"}
+    return {"access_token": public_user.username, "token_type": "bearer"}
         
 @user_router.post("/register_user")
 async def register(register_form: Annotated[UserRegister, Form()]):
@@ -78,3 +78,16 @@ async def register(register_form: Annotated[UserRegister, Form()]):
         session.commit()
         
     return {"detail": "succes"}
+
+@user_router.put("/{username}/update_warning_ban")
+async def update_warnings_ban(request: Request, username: str):
+    with Session(engine) as session:
+        stmt = select(User).where(User.username == username)
+        user = session.exec(stmt).first()
+        user.warnings += 1 
+        if user.warnings > 3:
+            user.banned = 'Yes'
+        session.add(user)
+        session.commit()
+    
+    return {"detail": "User updated"}
